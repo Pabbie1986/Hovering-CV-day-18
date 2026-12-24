@@ -1,0 +1,248 @@
+:root {
+    --primary: #1758b7;
+    --accent: #ffd52e;
+    --text: #1a1a1a;
+    --bg: #164481;
+    --white: #ffffff;
+    --font-stack: "Open Sans", Arial, sans-serif;
+    --heading-font: "Poppins", Arial, sans-serif;
+    --button-color: #1758b7;
+    --button-hover: #0b2a6b;
+    --button-active: #173b5e;
+    --transition-speed: 0.3s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-stack);
+    margin: 0;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    color: var(--primary);
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* Layout: Header, Hero & Navigation */
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+    transition: color var(--transition-speed) ease;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    color: var(--white);
+    padding: 5rem 3rem;
+    min-height: 300px;
+}
+
+.hero h1,
+.hero p {
+    color: var(--white);
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.hero nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 0;
+}
+
+.hero nav ul a {
+    font-size: 16px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main Content & Cards */
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: var(--bg);
+    padding: 25px;
+}
+
+section {
+    background-color: var(--white);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#about {
+    background-color: var(--white);
+    padding: 20px;
+    border: 2px solid var(--primary);
+}
+
+.highlight {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Buttons & Interactive States */
+.btn {
+    display: inline-block;
+    background-color: var(--button-color);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.btn:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.btn:active {
+    transform: translateY(0);
+    background-color: var(--button-active);
+}
+
+/* Images & Gallery */
+img {
+    border-radius: 50%;
+    transition: transform var(--transition-speed) ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+.gallery-section {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gallery img:first-child {
+    grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gallery img:first-child {
+        grid-column: span 1;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
